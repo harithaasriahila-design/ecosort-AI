@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSort AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#11998e,#38ef7d);
+    transition:.4s;
+}
+
+.dark{
+    background:linear-gradient(135deg,#232526,#414345);
+}
+
+.container{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.icon{
+    font-size:60px;
+}
+
+h1{
+    color:#11998e;
+    margin:10px 0;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#11998e;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0f7f74;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#e8fff4;
+    border-radius:10px;
+}
+
+.extra{
+    margin-top:15px;
+    background:#f5f5f5;
+    padding:15px;
+    border-radius:10px;
+}
+
+a{
+    text-decoration:none;
+    color:#11998e;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="icon">♻️</div>
+
+<h1>EcoSort AI</h1>
+
+<p>🌍 SDG 12 - Responsible Consumption & Production</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<input
+type="text"
+id="item"
+name="item"
+placeholder="Enter Waste Item"
+required>
+
+<button type="button" onclick="startVoice()">
+🎤 Voice Input
+</button>
+
+<button type="submit">
+🔍 Check Waste Type
+</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+<h3>Classification Result</h3>
+
+<p><strong>{{ result }}</strong></p>
+
+<p>💡 {{ tip }}</p>
+
+</div>
+{% endif %}
+
+<div class="extra">
+
+<p>📊 Total Checks: <strong>{{ total_checks }}</strong></p>
+
+<p>🌱 Eco Score: <strong>{{ eco_score }}</strong></p>
+
+</div>
+
+<div class="extra">
+
+<p>
+💡 Tip:
+{% if tip %}
+{{ tip }}
+{% else %}
+Enter a waste item to receive an eco-friendly disposal tip.
+{% endif %}
+</p>
+
+</div>
+
+<button onclick="toggleMode()">
+🌙 Dark Mode
+</button>
+
+<br><br>
+
+<a href="https://maps.google.com" target="_blank">
+📍 Find Recycling Centers
+</a>
+
+</div>
+
+<script>
+
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+function startVoice(){
+
+    if(!('webkitSpeechRecognition' in window)){
+        alert("Voice input is not supported in this browser.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+
+    recognition.lang = "en-IN";
+
+    recognition.onresult = function(event){
+
+        document.getElementById("item").value =
+        event.results[0][0].transcript;
+
+    };
+
+    recognition.start();
+
+}
+
+</script>
+
+</body>
+</html>
